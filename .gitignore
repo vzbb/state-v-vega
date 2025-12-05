@@ -1,0 +1,18 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn.lock
+pnpm-lock.yaml
+
+# Build artifacts
+dist/
+build/
+web/dist/
+web/node_modules/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# n8n exports that might be big
+n8n-workflows/*.backup.json
