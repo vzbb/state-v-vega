@@ -16,3 +16,4 @@ Thumbs.db
 
 # n8n exports that might be big
 n8n-workflows/*.backup.json
+knowledge/

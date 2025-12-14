@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Misidentification of Christopher Foster",
+    "description": "Christopher Foster was persistently misidentified as 'Ed Becker' in official documentation despite evidence to the contrary. This systemic error concealed Foster's true identity as a 'Most Wanted' fugitive and corrupted the evidentiary basis of the case against Mr. Vega.",
+    "type": "Systemic Issue",
+    "severity": "Critical"
+  },
+  {
+    "title": "Foster's Mistaken Release and Subsequent Crime",
+    "description": "Due to being misidentified, Christopher Foster was released, enabling him to commit a subsequent crime (the overdose death of Stacy Percival). This highlights a grave public safety concern resulting from law enforcement's failure.",
+    "type": "Systemic Issue",
+    "severity": "Critical"
+  },
+  {
+    "title": "Anomalous Circumstances of Danielle Allen's Departure",
+    "description": "Danielle Allen's actions and subsequent departure from custody raise suspicions of a 'coordinated extraction,' potentially involving law enforcement complicity or an attempt to protect a confidential informant. The off-duty officer's involvement and Allen's unescorted release are highly irregular.",
+    "type": "Systemic Issue",
+    "severity": "High"
+  },
+  {
+    "title": "Potential Brady/Giglio Violations",
+    "description": "The prosecution may have failed to disclose material exculpatory evidence (Brady) and/or impeachment evidence (Giglio) related to Foster's true identity, Allen's actions, and potential deals or favorable treatment for Foster or Allen. This could affect the fairness and integrity of the proceedings.",
+    "type": "Prosecutorial Misconduct",
+    "severity": "High"
+  },
+  {
+    "title": "Potential Dereliction of Duty by Law Enforcement",
+    "description": "Law enforcement officers may have negligently failed to properly identify and apprehend Christopher Foster, a 'Most Wanted' fugitive with active warrants, which could constitute dereliction of duty. This negligence undermined the investigation and contributed to Vega's situation.",
+    "type": "Police Misconduct",
+    "severity": "High"
+  },
+  {
+    "title": "Potential Outrageous Government Conduct",
+    "description": "The cumulative effect of institutional failures, including the misidentification of Foster, his improper release, the circumstances of Allen's departure, and the prosecution of Vega, may rise to the level of 'outrageous government conduct', violating due process principles.",
+    "type": "Systemic Issue",
+    "severity": "High"
+  },
+  {
+    "title": "Questionable Conduct of Prior Defense Counsel",
+    "description": "Prior counsel (Concetta Rogazione) allegedly dismissed Vega's factual accounts, pressured him to plead guilty, and made demeaning comments. This conduct raises concerns about ineffective assistance of counsel and could prejudice Vega's defense.",
+    "type": "Defense Failure",
+    "severity": "High"
+  },
+  {
+    "title": "ADA and Eighth Amendment Violations",
+    "description": "Incarcerating Mr. Vega, a triple-amputee with unique medical needs, could constitute cruel and unusual punishment (Eighth Amendment) and violate the Americans with Disabilities Act (ADA) if correctional facilities cannot provide adequate medical care and accommodations. The violent removal of his walker during the incident further raises ADA concerns.",
+    "type": "Systemic Issue",
+    "severity": "High"
+  }
+]

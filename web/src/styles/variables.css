@@ -1,0 +1,59 @@
+:root {
+  /* Colors - Slate Palette (Tailwind-ish values) */
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+
+  /* Semantic Colors */
+  --bg-app: var(--color-slate-950);
+  --bg-card: var(--color-slate-900);
+  --bg-card-hover: var(--color-slate-800);
+  
+  --text-primary: var(--color-slate-50);
+  --text-secondary: var(--color-slate-400);
+  --text-muted: var(--color-slate-600);
+
+  --border-subtle: var(--color-slate-800);
+  --border-prominent: var(--color-slate-700);
+
+  /* Brand / Accent Colors */
+  /* A serious, urgent red for injustice/alert */
+  --color-accent-red: #ef4444; 
+  --color-accent-red-hover: #dc2626;
+
+  /* A professional blue for interactive elements */
+  --color-brand-blue: #3b82f6;
+  --color-brand-blue-hover: #2563eb;
+  
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Merriweather', 'Georgia', serif; /* For narrative text */
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Layout */
+  --max-width-content: 1200px;
+  --max-width-text: 70ch;
+  --header-height: 64px;
+
+  /* Animation */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+}
