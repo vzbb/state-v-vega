@@ -37,7 +37,7 @@ def get_knowledge_context():
 
 @app.post("/api/chat")
 async def chat_endpoint(request: ChatRequest):
-    client = genai.Client(http_options={'api_version': 'v1alpha'})
+    client = genai.Client(http_options={'api_version': 'v1beta'})
     
     # Get file references
     file_names = get_knowledge_context()
@@ -56,12 +56,7 @@ async def chat_endpoint(request: ChatRequest):
          # Retrieving the file metadata to ensure validity
          try:
              file_obj = client.files.get(name=file_name)
-             # Use Part.from_uri which is the standard way for v1alpha/beta SDK
-             part = types.Part.from_uri(
-                 file_uri=file_obj.uri,
-                 mime_type=file_obj.mime_type
-             )
-             contents.append(part)
+             contents.append(file_obj)
          except Exception as e:
              print(f"Skipping file {file_name}: {e}")
 
