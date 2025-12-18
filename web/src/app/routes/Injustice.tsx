@@ -52,19 +52,40 @@ function InjusticeCard({ icon, title, claim, relevance }: { icon: React.ReactNod
                 <h3 style={{ fontSize: "1.25rem", fontFamily: "var(--font-mono)", fontWeight: 600 }}>{title}</h3>
             </div>
             <p style={{ marginBottom: "var(--space-4)", color: "var(--text-secondary)", lineHeight: "1.6" }}>{claim}</p>
+
             <div style={{
                 borderTop: "1px solid var(--glass-border)",
                 paddingTop: "var(--space-4)",
                 fontSize: "0.75rem",
                 color: "var(--text-tertiary)",
                 display: "flex",
-                justifyContent: "space-between"
+                justifyContent: "space-between",
+                alignItems: "center"
             }}>
                 <span style={{ textTransform: "uppercase", letterSpacing: "0.05em", fontWeight: 700, color: "var(--text-secondary)" }}>
                     Legal Fault
                 </span>
                 <span style={{ color: "var(--color-neon-magenta)" }}>{relevance}</span>
             </div>
-        </div>
+            {/* Confidence / Systemic Indicator */}
+            {
+                title.includes("Systemic Cover-Up") && (
+                    <div style={{
+                        marginTop: "var(--space-3)",
+                        padding: "4px 8px",
+                        background: "rgba(255, 0, 0, 0.2)",
+                        border: "1px solid red",
+                        color: "#fecaca",
+                        fontSize: "0.7rem",
+                        borderRadius: "4px",
+                        textAlign: "center",
+                        textTransform: "uppercase",
+                        letterSpacing: "0.05em"
+                    }}>
+                        High Confidence: Systemic Root Cause
+                    </div>
+                )
+            }
+        </div >
     );
 }

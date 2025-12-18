@@ -1,24 +1,32 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>web</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <div id="error-display" style="color: red; padding: 20px; font-family: monospace; white-space: pre-wrap;"></div>
-    <script>
-      window.onerror = function(message, source, lineno, colno, error) {
-        const errorDisplay = document.getElementById('error-display');
-        errorDisplay.innerText += `Error: ${message}\nSource: ${source}:${lineno}:${colno}\nStack: ${error?.stack}\n\n`;
-      };
-      window.onunhandledrejection = function(event) {
-        const errorDisplay = document.getElementById('error-display');
-        errorDisplay.innerText += `Unhandled Rejection: ${event.reason}\n\n`;
-      };
-    </script>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>State v. Vega</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;500;700;900&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div id="root"></div>
+  <div id="error-display" style="color: red; padding: 20px; font-family: monospace; white-space: pre-wrap;"></div>
+  <script>
+    window.onerror = function (message, source, lineno, colno, error) {
+      const errorDisplay = document.getElementById('error-display');
+      errorDisplay.innerText += `Error: ${message}\nSource: ${source}:${lineno}:${colno}\nStack: ${error?.stack}\n\n`;
+    };
+    window.onunhandledrejection = function (event) {
+      const errorDisplay = document.getElementById('error-display');
+      errorDisplay.innerText += `Unhandled Rejection: ${event.reason}\n\n`;
+    };
+  </script>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
 </html>

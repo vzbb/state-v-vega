@@ -4,7 +4,7 @@ import { useState } from "react";
 
 export function Chatbot() {
     const [input, setInput] = useState("");
-    const [isMinimized, setIsMinimized] = useState(false);
+    const [isMinimized, setIsMinimized] = useState(true);
     const [messages, setMessages] = useState<{ id: number, isUser: boolean, text: string }[]>([
         { id: 0, isUser: false, text: "I can answer questions based on the official case documents. What would you like to know?" }
     ]);
@@ -35,8 +35,9 @@ export function Chatbot() {
             const data = await response.json();
             const botMessage = { id: Date.now(), text: data.response, isUser: false };
             setMessages((prev) => [...prev, botMessage]);
-        } catch (error) {
-            const errorMessage = { id: Date.now(), text: "I'm having trouble connecting to the case files right now. Please try again.", isUser: false };
+        } catch (err: unknown) {
+            const errorMessageText = err instanceof Error ? `[SYSTEM ERROR]: ${err.message}` : "I'm having trouble connecting to the case files right now. Please try again.";
+            const errorMessage = { id: Date.now(), text: errorMessageText, isUser: false };
             setMessages((prev) => [...prev, errorMessage]);
         } finally {
             setIsLoading(false);

@@ -36,6 +36,7 @@ export type Document = {
     url: string;                  // view/download link
     mediaPreviewUrl?: string;     // thumbnail or preview asset
     tags: string[];               // e.g. ["Medical", "HighPriority"]
+    date?: string;                // e.g. "2024-10-15"
     relatedTimelineEventIds: string[];
 };
 
@@ -45,11 +46,15 @@ export type InjusticeIssue = {
     claim: string;
     legalRelevance: string;
     impactSummary: string;
+    relatedDocumentIds?: string[];
     relatedTimelineEventIds: string[];
+    confidenceLevel?: 'Proven' | 'High' | 'Medium' | 'Speculative';
+    isSystemicFailure?: boolean;
 };
 
 export type MedicalData = {
-    conditions: string[];
+    currentConditions: string[]; // Confirmed diagnoses
+    potentialRisks: string[];   // Risks aggravated by incarceration
     events: { date?: string; description: string }[];
     neglect: string[];
 };

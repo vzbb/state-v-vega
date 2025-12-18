@@ -33,7 +33,7 @@ export function RootLayout() {
                     </NavLink>
                     <div className="flex" style={{ gap: "var(--space-6)" }}>
                         {/* Clean minimal nav */}
-                        {["Story", "Timeline", "Evidence", "Injustice", "Medical"].map((item) => (
+                        {["Story", "Timeline", "Case", "Injustice", "Medical"].map((item) => (
                             <NavLink
                                 key={item}
                                 to={item === "Story" ? "/story" : `/${item.toLowerCase()}`}

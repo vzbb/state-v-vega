@@ -3,26 +3,30 @@ import type { InjusticeIssue } from '../types/schema';
 export const injusticeData: InjusticeIssue[] = [
   {
     "id": "f54c1e4f",
-    "title": "Misidentification of Christopher Foster",
-    "claim": "Christopher Foster was persistently misidentified as 'Ed Becker' in official documentation despite evidence to the contrary. This systemic error concealed Foster's true identity as a 'Most Wanted' fugitive and corrupted the evidentiary basis of the case against Mr. Vega.",
-    "legalRelevance": "Systemic Issue",
-    "impactSummary": "Severity: Critical",
+    "title": "Systemic Cover-Up: The Foster-Allen Omission",
+    "claim": "The State refuses to acknowledge the role of Christopher Foster (misidentified as 'Ed Becker') and the extraction of Danielle Allen to conceal their initial failure to apprehend a Most Wanted fugitive. This omission is not negligence; it is an active preservation of institutional legitimacy at the cost of justice.",
+    "legalRelevance": "Brady Violation / Due Process",
+    "impactSummary": "Severity: Critical (Foundational Rot)",
     "relatedDocumentIds": [],
-    "relatedTimelineEventIds": []
+    "relatedTimelineEventIds": [],
+    "confidenceLevel": "High",
+    "isSystemicFailure": true
   },
   {
     "id": "b6c7becc",
-    "title": "Foster's Mistaken Release and Subsequent Crime",
-    "claim": "Due to being misidentified, Christopher Foster was released, enabling him to commit a subsequent crime (the overdose death of Stacy Percival). This highlights a grave public safety concern resulting from law enforcement's failure.",
-    "legalRelevance": "Systemic Issue",
-    "impactSummary": "Severity: Critical",
+    "title": "The Percival Echo (Speculative)",
+    "claim": "While the release of Foster enabled the circumstances leading to Percival's death, this connection remains a tragic ripple rather than a proven causal thread in *State v. Vega*. Its inclusion highlights the butterfly effect of the initial error.",
+    "legalRelevance": "Contextual Tragedy",
+    "impactSummary": "Severity: High (Moral Weight, Legal Speculation)",
     "relatedDocumentIds": [],
-    "relatedTimelineEventIds": []
+    "relatedTimelineEventIds": [],
+    "confidenceLevel": "Speculative",
+    "isSystemicFailure": false
   },
   {
     "id": "d8a95b43",
     "title": "Anomalous Circumstances of Danielle Allen's Departure",
-    "claim": "Danielle Allen's actions and subsequent departure from custody raise suspicions of a 'coordinated extraction,' potentially involving law enforcement complicity or an attempt to protect a confidential informant. The off-duty officer's involvement and Allen's unescorted release are highly irregular.",
+    "claim": "Danielle Allen was released unescorted under irregular circumstances involving an off-duty officer from another jurisdiction. This raises suspicions of a 'coordinated extraction' to protect a confidential informant or cover up a botched operation.",
     "legalRelevance": "Systemic Issue",
     "impactSummary": "Severity: High",
     "relatedDocumentIds": [],
@@ -72,5 +76,16 @@ export const injusticeData: InjusticeIssue[] = [
     "impactSummary": "Severity: High",
     "relatedDocumentIds": [],
     "relatedTimelineEventIds": []
+  },
+  {
+    "id": "def-failure-2",
+    "title": "Coerced Plea & Suppression of Defense Strategy",
+    "claim": "Vega personally prepared a 13-motion defense packet (Exhibit A), which counsel (Douglas) refused to examine, calling it 'garbage.' Facing a 'prison or not' ultimatum and fearing for his family, Vega accepted the plea while visibly distraught—a state so profound the Judge halted proceedings to note it for the record.",
+    "legalRelevance": "Ineffective Assistance / Coercion",
+    "impactSummary": "Severity: Critical (Conviction Validity)",
+    "relatedDocumentIds": ["doc-7", "doc-8"],
+    "relatedTimelineEventIds": ["legal-1", "legal-sentencing"],
+    "confidenceLevel": "High",
+    "isSystemicFailure": true
   }
 ];
