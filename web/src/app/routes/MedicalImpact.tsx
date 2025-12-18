@@ -1,5 +1,5 @@
 
-import { Activity, AlertOctagon, Ambulance, ClipboardList } from "lucide-react";
+import { Activity, AlertOctagon } from "lucide-react";
 import { medicalData } from "../../data/medical";
 
 export function MedicalImpact() {
@@ -36,13 +36,14 @@ export function MedicalImpact() {
                             backgroundColor: "var(--bg-card)",
                             padding: "var(--space-4)",
                             borderRadius: "8px",
-                            border: "1px solid var(--border-subtle)",
+                            border: "var(--glass-border)",
+                            backdropFilter: "var(--glass-blur)",
                             display: "flex",
                             alignItems: "center",
                             gap: "var(--space-3)"
                         }}>
-                            <Activity size={20} style={{ color: "var(--color-brand-blue)" }} />
-                            <span style={{ fontWeight: 500 }}>{condition}</span>
+                            <Activity size={20} style={{ color: "var(--color-neon-magenta)" }} className="animate-heartbeat" />
+                            <span style={{ fontWeight: 500, color: "var(--text-primary)" }}>{condition}</span>
                         </div>
                     ))}
                 </div>
@@ -55,20 +56,25 @@ export function MedicalImpact() {
                         {medicalData.events.map((event, idx) => (
                             <div key={idx} style={{
                                 paddingLeft: "var(--space-4)",
-                                borderLeft: "2px solid var(--border-subtle)",
+                                borderLeft: "2px solid var(--color-neon-magenta-50)",
                                 position: "relative"
                             }}>
+                                <div style={{
+                                    position: "absolute", left: "-5px", top: "0",
+                                    width: "8px", height: "8px",
+                                    borderRadius: "50%", background: "var(--color-neon-magenta)"
+                                }} />
                                 {event.date && (
                                     <div style={{
                                         fontSize: "0.875rem",
-                                        color: "var(--color-slate-400)",
+                                        color: "var(--color-neon-magenta)",
                                         marginBottom: "var(--space-1)",
                                         fontFamily: "var(--font-mono)"
                                     }}>
                                         {event.date}
                                     </div>
                                 )}
-                                <p>{event.description}</p>
+                                <p style={{ color: "var(--text-secondary)" }}>{event.description}</p>
                             </div>
                         ))}
                     </div>
@@ -79,15 +85,15 @@ export function MedicalImpact() {
                     <div className="flex flex-col" style={{ gap: "var(--space-4)" }}>
                         {medicalData.neglect.map((item, idx) => (
                             <div key={idx} style={{
-                                backgroundColor: "rgba(185, 28, 28, 0.1)",
+                                backgroundColor: "rgba(220, 38, 38, 0.05)",
                                 padding: "var(--space-4)",
                                 borderRadius: "8px",
-                                border: "1px solid rgba(185, 28, 28, 0.2)",
+                                border: "1px solid rgba(220, 38, 38, 0.2)",
                                 display: "flex",
                                 gap: "var(--space-3)"
                             }}>
-                                <AlertOctagon size={24} style={{ color: "var(--color-accent-red)", flexShrink: 0 }} />
-                                <p style={{ color: "#fecaca" }}>{item}</p>
+                                <AlertOctagon size={24} style={{ color: "#ef4444", flexShrink: 0 }} />
+                                <p style={{ color: "#fca5a5" }}>{item}</p>
                             </div>
                         ))}
                     </div>

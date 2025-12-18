@@ -1,8 +1,38 @@
 @import "./reset.css";
 @import "./variables.css";
+@import "./animations.css";
 @import "./typography.css";
 @import "./layout.css";
 /* Pending creation */
+
+/* Item 28: Neon Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-app);
+    border-left: 1px solid var(--glass-border);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-neon-cyan-20);
+    border-radius: 5px;
+    border: 1px solid var(--color-neon-cyan-50);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-neon-cyan);
+    box-shadow: 0 0 10px var(--color-neon-cyan);
+}
+
+/* Item 29: Selection Color */
+::selection {
+    background: var(--color-neon-magenta);
+    color: var(--text-primary);
+    text-shadow: none;
+}
 
 /* Utility Classes */
 .container {

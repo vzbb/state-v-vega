@@ -8,6 +8,17 @@
   </head>
   <body>
     <div id="root"></div>
+    <div id="error-display" style="color: red; padding: 20px; font-family: monospace; white-space: pre-wrap;"></div>
+    <script>
+      window.onerror = function(message, source, lineno, colno, error) {
+        const errorDisplay = document.getElementById('error-display');
+        errorDisplay.innerText += `Error: ${message}\nSource: ${source}:${lineno}:${colno}\nStack: ${error?.stack}\n\n`;
+      };
+      window.onunhandledrejection = function(event) {
+        const errorDisplay = document.getElementById('error-display');
+        errorDisplay.innerText += `Unhandled Rejection: ${event.reason}\n\n`;
+      };
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

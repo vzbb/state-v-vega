@@ -1,4 +1,4 @@
-import { InjusticeIssue } from '../types/schema';
+import type { InjusticeIssue } from '../types/schema';
 
 export const injusticeData: InjusticeIssue[] = [
   {

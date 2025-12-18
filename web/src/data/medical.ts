@@ -1,4 +1,4 @@
-import { MedicalData } from '../types/schema';
+import type { MedicalData } from '../types/schema';
 
 export const medicalData: MedicalData = {
   "conditions": [

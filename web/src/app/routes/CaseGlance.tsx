@@ -1,139 +1,179 @@
 
-
 import { Link } from "react-router-dom";
-import { ArrowRight, AlertTriangle, FileText, Gavel } from "lucide-react";
+import { ArrowRight, AlertTriangle, FileText, Gavel, Cpu } from "lucide-react";
+import { useRef, useEffect } from "react";
 
 export function CaseGlance() {
+    const heroRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const handleMouseMove = (e: MouseEvent) => {
+            if (!heroRef.current) return;
+            const { clientX, clientY } = e;
+            const { innerWidth, innerHeight } = window;
+            const x = (clientX / innerWidth - 0.5) * 20; // Max rotation deg
+            const y = (clientY / innerHeight - 0.5) * 20;
+
+            heroRef.current.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${-y}deg)`;
+        };
+
+        window.addEventListener("mousemove", handleMouseMove);
+        return () => window.removeEventListener("mousemove", handleMouseMove);
+    }, []);
+
     return (
-        <div className="flex flex-col" style={{ gap: "var(--space-12)" }}>
+        <div className="flex flex-col" style={{ gap: "var(--space-16)" }}>
             {/* Hero Section */}
-            <section style={{ maxWidth: "var(--max-width-text)" }}>
+            <section ref={heroRef} style={{
+                maxWidth: "var(--max-width-text)",
+                padding: "var(--space-8)",
+                position: "relative",
+                transition: "transform 0.1s ease-out" // Item 48
+            }} className="animate-enter-3d">
+
+                {/* Decorative Background Elements */}
+                <div style={{
+                    position: "absolute",
+                    top: "-20%",
+                    right: "-20%",
+                    width: "400px",
+                    height: "400px",
+                    background: "radial-gradient(circle, var(--color-neon-cyan-20) 0%, transparent 70%)",
+                    filter: "blur(50px)",
+                    zIndex: -1
+                }} className="animate-float-slow blend-overlay" />
+
                 <div style={{
                     display: "inline-block",
-                    padding: "var(--space-1) var(--space-3)",
-                    backgroundColor: "#7f1d1d",
-                    color: "#fecaca",
-                    fontSize: "0.75rem",
-                    fontWeight: 700,
+                    padding: "var(--space-2) var(--space-4)",
+                    backgroundColor: "rgba(239, 68, 68, 0.1)",
+                    color: "var(--color-neon-magenta)",
                     borderRadius: "9999px",
-                    marginBottom: "var(--space-4)",
-                    letterSpacing: "0.05em",
-                    textTransform: "uppercase"
-                }}>
-                    Injustice in Progress
+                    marginBottom: "var(--space-6)",
+                    border: "1px solid var(--color-neon-magenta-50)",
+                    boxShadow: "0 0 15px var(--color-neon-magenta-20)"
+                }} className="animate-pulse-magenta text-overline">
+                    System Failure Detected
                 </div>
-                <h1 style={{ fontSize: "3.5rem", lineHeight: "1.1", marginBottom: "var(--space-6)" }}>
-                    Justice Denied: <br />
-                    <span style={{ color: "var(--color-slate-400)" }}>The State v. Michael Vega</span>
+
+                <h1 style={{
+                    fontSize: "4rem",
+                    lineHeight: "1.1",
+                    marginBottom: "var(--space-6)",
+                    fontFamily: "var(--font-mono)",
+                    letterSpacing: "-0.05em"
+                }}>
+                    <span style={{ color: "var(--text-primary)", textShadow: "0 0 20px rgba(255,255,255,0.3)" }}>JUSTICE DENIED</span> <br />
+                    <span className="animate-gradient-text" style={{
+                        WebkitTextStroke: "1px var(--color-neon-cyan)",
+                        textShadow: "0 0 10px var(--color-neon-cyan-50)"
+                    }}>STATE v. VEGA<span className="animate-blink">_</span></span>
                 </h1>
-                <p className="text-lg" style={{ color: "var(--color-slate-300)", marginBottom: "var(--space-8)" }}>
+
+                <p className="text-lg" style={{
+                    color: "var(--text-secondary)",
+                    marginBottom: "var(--space-8)",
+                    borderLeft: "2px solid var(--color-neon-cyan)",
+                    paddingLeft: "var(--space-4)",
+                    background: "linear-gradient(90deg, rgba(0,243,255,0.05) 0%, transparent 100%)"
+                }}>
                     A triple-amputee hostage prosecuted while his trafficker walked free.
-                    The system ignored duress, medical reality, and basic fairness.
+                    The system ignored <strong style={{ color: "var(--text-primary)" }}>duress</strong>, <strong style={{ color: "var(--text-primary)" }}>medical reality</strong>, and <strong style={{ color: "var(--text-primary)" }}>basic fairness</strong>.
                     Michael Vega now faces prison—a likely death sentence.
                 </p>
+
                 <div className="flex" style={{ gap: "var(--space-4)" }}>
-                    <Link to="/story" className="button-primary" style={{
+                    <Link to="/story" className="button-primary animate-float-medium" style={{
                         display: "inline-flex",
                         alignItems: "center",
                         gap: "var(--space-2)",
-                        backgroundColor: "var(--color-brand-blue)",
-                        color: "white",
-                        padding: "var(--space-3) var(--space-6)",
+                        backgroundColor: "rgba(0, 243, 255, 0.1)",
+                        color: "var(--color-neon-cyan)",
+                        padding: "var(--space-4) var(--space-8)",
                         borderRadius: "4px",
-                        fontWeight: 600
+                        fontWeight: 600,
+                        border: "1px solid var(--color-neon-cyan)",
+                        boxShadow: "0 0 15px var(--color-neon-cyan-20)",
+                        textTransform: "uppercase",
+                        letterSpacing: "0.05em",
+                        transition: "all var(--transition-fast)"
                     }}>
-                        Read the Full Story <ArrowRight size={18} />
+                        Enter The Simulation <ArrowRight size={18} />
                     </Link>
                     <Link to="/evidence" style={{
                         display: "inline-flex",
                         alignItems: "center",
                         gap: "var(--space-2)",
-                        padding: "var(--space-3) var(--space-6)",
+                        padding: "var(--space-4) var(--space-8)",
                         fontWeight: 600,
                         border: "1px solid var(--border-prominent)",
                         borderRadius: "4px",
-                        color: "var(--text-primary)"
+                        color: "var(--text-secondary)",
+                        background: "var(--bg-card)",
+                        backdropFilter: "blur(4px)"
                     }}>
-                        <FileText size={18} /> Review Evidence
+                        <FileText size={18} /> Review Data
                     </Link>
                 </div>
             </section>
 
             {/* Key Facts Grid */}
             <section>
-                <h2 style={{ fontSize: "1.5rem", marginBottom: "var(--space-6)" }}>Key Facts</h2>
                 <div className="grid" style={{
-                    gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
                     gap: "var(--space-6)"
                 }}>
-                    {/* Fact 1 */}
-                    <div style={{
-                        backgroundColor: "var(--bg-card)",
-                        padding: "var(--space-6)",
-                        borderRadius: "8px",
-                        border: "1px solid var(--border-subtle)"
-                    }}>
-                        <AlertTriangle size={24} style={{ color: "var(--color-accent-red)", marginBottom: "var(--space-3)" }} />
-                        <h3 style={{ fontSize: "1.25rem", marginBottom: "var(--space-2)" }}>Hostage under Duress</h3>
-                        <p className="text-sm">
-                            Vega was held at gunpoint by a known trafficker. Police reports confirm he was threatened with death if he didn't comply, yet prosecutors treated him as a willing accomplice.
-                        </p>
-                    </div>
-
-                    {/* Fact 2 */}
-                    <div style={{
-                        backgroundColor: "var(--bg-card)",
-                        padding: "var(--space-6)",
-                        borderRadius: "8px",
-                        border: "1px solid var(--border-subtle)"
-                    }}>
-                        <Gavel size={24} style={{ color: "var(--color-slate-400)", marginBottom: "var(--space-3)" }} />
-                        <h3 style={{ fontSize: "1.25rem", marginBottom: "var(--space-2)" }}>Selective Prosecution</h3>
-                        <p className="text-sm">
-                            The primary aggressor, "Ed Becker" (Foster), was released immediately and never charged, despite being the armed ringleader. Vega, the disabled driver, was charged with everything.
-                        </p>
-                    </div>
-
-                    {/* Fact 3 */}
-                    <div style={{
-                        backgroundColor: "var(--bg-card)",
-                        padding: "var(--space-6)",
-                        borderRadius: "8px",
-                        border: "1px solid var(--border-subtle)"
-                    }}>
-                        <div style={{ fontWeight: 700, fontSize: "1.5rem", color: "var(--color-slate-200)", marginBottom: "var(--space-3)" }}>
-                            Health
-                        </div>
-                        <h3 style={{ fontSize: "1.25rem", marginBottom: "var(--space-2)" }}>Catastrophic Risk</h3>
-                        <p className="text-sm">
-                            As a triple amputee with failing hardware, prison conditions would likely be fatal. The system has repeatedly ignored documented medical evidence of his fragility.
-                        </p>
-                    </div>
+                    <GlassCard
+                        icon={<AlertTriangle size={24} style={{ color: "var(--color-neon-magenta)" }} />}
+                        title="Hostage under Duress"
+                        text="Vega was held at gunpoint by a known trafficker. Police reports confirm he was threatened with death if he didn't comply."
+                    />
+                    <GlassCard
+                        icon={<Gavel size={24} style={{ color: "var(--color-neon-cyan)" }} />}
+                        title="Selective Prosecution"
+                        text='The primary aggressor, "Ed Becker", was released immediately. Vega, the disabled driver, was charged with everything.'
+                    />
+                    <GlassCard
+                        icon={<Cpu size={24} style={{ color: "#ffffff" }} />}
+                        title="Catastrophic Risk"
+                        text="As a triple amputee with failing hardware, prison conditions would likely be fatal. The system has repeatedly ignored documented medical evidence."
+                    />
                 </div>
             </section>
+        </div>
+    );
+}
 
-            {/* Video Section Placeholder */}
-            <section style={{
-                backgroundColor: "var(--bg-card)",
-                padding: "var(--space-8)",
+function GlassCard({ icon, title, text }: { icon: React.ReactNode, title: string, text: string }) {
+    return (
+        <div style={{
+            backgroundColor: "var(--bg-card)",
+            padding: "var(--space-8)",
+            borderRadius: "12px",
+            border: "var(--glass-border)",
+            backdropFilter: "var(--glass-blur)",
+            boxShadow: "0 4px 30px rgba(0, 0, 0, 0.1)",
+            transition: "all var(--transition-smooth)"
+        }} className="hover:border-neon-cyan group">
+            <div style={{
+                marginBottom: "var(--space-4)",
+                padding: "var(--space-3)",
+                background: "rgba(255,255,255,0.05)",
+                display: "inline-block",
                 borderRadius: "8px",
-                textAlign: "center"
+                border: "1px solid rgba(255,255,255,0.1)"
             }}>
-                <h2 style={{ fontSize: "2rem", marginBottom: "var(--space-4)" }}>The Full Picture</h2>
-                <div style={{
-                    maxWidth: "800px",
-                    marginInline: "auto",
-                    aspectRatio: "16/9",
-                    backgroundColor: "var(--color-slate-800)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    borderRadius: "8px",
-                    border: "1px solid var(--border-subtle)"
-                }}>
-                    <span style={{ color: "var(--color-slate-500)" }}>Video Placeholder (60-120s Explainer)</span>
-                </div>
-            </section>
+                {icon}
+            </div>
+            <h3 style={{
+                fontSize: "1.25rem",
+                marginBottom: "var(--space-2)",
+                color: "var(--text-primary)",
+                fontFamily: "var(--font-mono)"
+            }}>{title}</h3>
+            <p className="text-sm" style={{ color: "var(--text-secondary)", lineHeight: "1.6" }}>
+                {text}
+            </p>
         </div>
     );
 }

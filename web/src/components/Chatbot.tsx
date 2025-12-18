@@ -1,15 +1,17 @@
 
-import { Send } from "lucide-react";
+import { Send, MessageSquare } from "lucide-react";
 import { useState } from "react";
 
 export function Chatbot() {
     const [input, setInput] = useState("");
+    const [isMinimized, setIsMinimized] = useState(false);
     const [messages, setMessages] = useState<{ id: number, isUser: boolean, text: string }[]>([
         { id: 0, isUser: false, text: "I can answer questions based on the official case documents. What would you like to know?" }
     ]);
     const [isLoading, setIsLoading] = useState(false);
+    const [isTyping, setIsTyping] = useState(false);
 
-    const handleSendMessage = async (e: any) => {
+    const handleSend = async (e?: any) => {
         if (e) e.preventDefault();
         if (!input.trim() || isLoading) return;
 
@@ -38,6 +40,7 @@ export function Chatbot() {
             setMessages((prev) => [...prev, errorMessage]);
         } finally {
             setIsLoading(false);
+            setIsTyping(false); // Stop typing indicator
         }
     };
 
@@ -47,69 +50,123 @@ export function Chatbot() {
             bottom: "20px",
             right: "20px",
             width: "350px",
-            height: "500px",
-            backgroundColor: "var(--bg-card)",
-            borderRadius: "12px",
-            border: "1px solid var(--border-subtle)",
+            height: isMinimized ? "60px" : "500px",
+            backgroundColor: "rgba(3, 3, 5, 0.85)",
+            backdropFilter: "blur(20px)",
+            borderRadius: "16px",
+            border: "var(--glass-border)",
+            boxShadow: "var(--shadow-glass-depth)",
             display: "flex",
             flexDirection: "column",
-            boxShadow: "0 10px 25px rgba(0,0,0,0.5)",
-            zIndex: 50
+            zIndex: 50,
+            overflow: "hidden",
+            transition: "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)"
         }}>
-            <div style={{
-                padding: "var(--space-4)",
-                borderBottom: "1px solid var(--border-subtle)",
-                fontWeight: 600,
-                backgroundColor: "var(--color-brand-blue)",
-                color: "white",
-                borderTopLeftRadius: "12px",
-                borderTopRightRadius: "12px"
-            }}>
-                Case Assistant (Beta)
+            {/* Header */}
+            <div
+                onClick={() => setIsMinimized(!isMinimized)}
+                className="group"
+                style={{
+                    padding: "var(--space-4)",
+                    borderBottom: isMinimized ? "none" : "1px solid rgba(255,255,255,0.1)",
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    cursor: "pointer",
+                    background: "rgba(255,255,255,0.02)"
+                }}
+            >
+                <div className="flex items-center gap-3">
+                    <div className="flex gap-1.5">
+                        <div className="w-3 h-3 rounded-full bg-red-500/50" />
+                        <div
+                            className="w-3 h-3 rounded-full bg-yellow-500/50 hover:bg-yellow-400 transition-colors"
+                            onClick={(e) => { e.stopPropagation(); setIsMinimized(!isMinimized); }}
+                            title={isMinimized ? "Expand" : "Minimize"}
+                        />
+                        <div className="w-3 h-3 rounded-full bg-green-500/50" />
+                    </div>
+                    <span className="font-mono text-sm tracking-wider text-neon-cyan group-hover:animate-glitch"> {/* Item 43 */}
+                        CASE_ASSISTANT v2.0
+                    </span>
+                </div>
+                <MessageSquare size={18} className="text-white/50" />
             </div>
 
-            <div style={{ flex: 1, padding: "var(--space-4)", overflowY: "auto", display: "flex", flexDirection: "column", gap: "var(--space-3)" }}>
+            {/* Messages */}
+            <div style={{
+                flex: 1,
+                padding: "var(--space-4)",
+                overflowY: "auto",
+                display: isMinimized ? "none" : "flex",
+                flexDirection: "column",
+                gap: "var(--space-4)"
+            }}>
                 {messages.map((msg, idx) => (
                     <div key={idx} style={{
                         alignSelf: msg.isUser ? "flex-end" : "flex-start",
-                        backgroundColor: msg.isUser ? "var(--color-brand-blue)" : "var(--color-slate-800)",
-                        color: msg.isUser ? "white" : "var(--text-primary)",
-                        padding: "8px 12px",
+                        maxWidth: "85%",
+                        padding: "12px 16px",
                         borderRadius: "12px",
-                        maxWidth: "80%",
-                        fontSize: "0.875rem"
+                        backgroundColor: msg.isUser ? "rgba(0, 243, 255, 0.1)" : "rgba(255, 255, 255, 0.05)",
+                        border: msg.isUser ? "1px solid var(--color-neon-cyan-20)" : "1px solid rgba(255,255,255,0.1)",
+                        color: msg.isUser ? "var(--color-neon-cyan)" : "var(--text-primary)",
+                        fontSize: "0.9rem",
+                        lineHeight: "1.5"
                     }}>
                         {msg.text}
                     </div>
                 ))}
+
+                {/* Item 42: Typing Indicator */}
+                {isTyping && (
+                    <div style={{
+                        alignSelf: "flex-start",
+                        padding: "12px 16px",
+                        borderRadius: "12px",
+                        backgroundColor: "rgba(255, 255, 255, 0.05)",
+                        border: "1px solid rgba(255,255,255,0.1)",
+                        display: "flex",
+                        gap: "4px",
+                        alignItems: "center"
+                    }}>
+                        <span className="w-1.5 h-1.5 bg-neon-cyan rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
+                        <span className="w-1.5 h-1.5 bg-neon-cyan rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
+                        <span className="w-1.5 h-1.5 bg-neon-cyan rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
+                    </div>
+                )}
             </div>
 
-            <div style={{ padding: "var(--space-3)", borderTop: "1px solid var(--border-subtle)", display: "flex", gap: "var(--space-2)" }}>
+            {/* Input */}
+            <div style={{
+                padding: "var(--space-4)",
+                borderTop: "1px solid rgba(255,255,255,0.1)",
+                display: isMinimized ? "none" : "flex",
+                gap: "var(--space-2)"
+            }}>
                 <input
                     type="text"
                     value={input}
-                    onChange={e => setInput(e.target.value)}
-                    placeholder="Ask a question..."
-                    onKeyDown={e => e.key === "Enter" && handleSendMessage(e)}
+                    onChange={(e) => setInput(e.target.value)}
+                    onKeyDown={(e) => e.key === "Enter" && handleSend()}
+                    placeholder="Query case files..."
                     style={{
                         flex: 1,
-                        backgroundColor: "var(--bg-app)",
-                        border: "1px solid var(--border-subtle)",
-                        borderRadius: "20px",
+                        background: "rgba(0,0,0,0.3)",
+                        border: "1px solid rgba(255,255,255,0.1)",
+                        borderRadius: "8px",
                         padding: "8px 12px",
-                        color: "var(--text-primary)",
-                        outline: "none"
+                        color: "white",
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "0.85rem"
                     }}
+                    className="focus:outline-none focus:border-neon-cyan transition-colors"
                 />
-                <button onClick={handleSendMessage} style={{
-                    backgroundColor: "transparent",
-                    border: "none",
-                    color: "var(--color-brand-blue)",
-                    cursor: "pointer",
-                    display: "flex",
-                    alignItems: "center"
-                }}>
-                    <Send size={20} />
+                <button
+                    onClick={handleSend}
+                    className="p-2 rounded-lg bg-neon-cyan/10 hover:bg-neon-cyan/20 text-neon-cyan transition-colors"
+                >
+                    <Send size={18} />
                 </button>
             </div>
         </div>

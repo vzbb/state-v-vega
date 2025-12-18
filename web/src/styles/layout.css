@@ -8,6 +8,57 @@
     flex-direction: column;
 }
 
+/* Button & Interaction Styles */
+.btn-neon {
+    position: relative;
+    overflow: hidden;
+    padding: var(--space-2) var(--space-6);
+    background: transparent;
+    border: 1px solid var(--color-neon-cyan);
+    color: var(--color-neon-cyan);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    z-index: 1;
+}
+
+/* Item 21: Refill Animation */
+.btn-neon::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background: var(--color-neon-cyan);
+    transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    z-index: -1;
+}
+
+.btn-neon:hover::before {
+    width: 100%;
+}
+
+.btn-neon:hover {
+    color: var(--bg-app);
+    box-shadow: 0 0 20px var(--color-neon-cyan-50);
+    /* Item 23: Glow */
+}
+
+/* Item 22: Active State */
+.btn-neon:active {
+    transform: scale(0.98);
+}
+
+/* Item 24: Focus Ring */
+.btn-neon:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--bg-app), 0 0 0 4px var(--color-neon-cyan);
+}
+
 .items-center {
     align-items: center;
 }
@@ -42,4 +93,123 @@
 
 .max-w-2xl {
     max-width: 42rem;
+}
+
+/* Glass Utilities */
+.glass-panel {
+    background-color: var(--bg-card);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    box-shadow: var(--shadow-glass-depth), var(--glass-border-inner), var(--shadow-glass-glow);
+    border-radius: var(--radius-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--bg-noise);
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.glass-panel-heavy {
+    background-color: var(--bg-glass-heavy);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-top: var(--glass-border);
+    box-shadow: var(--shadow-glass-depth);
+}
+
+/* Item 17: Reflection Gradient */
+.glass-effect-shine {
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-effect-shine::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.05),
+            transparent);
+    transform: rotate(45deg);
+    transition: 0.5s;
+    pointer-events: none;
+}
+
+.glass-effect-shine:hover::after {
+    left: 100%;
+    transition: 0.7s;
+}
+
+/* Item 15: Interactve Tilt (Simulated) */
+.glass-card-interactive {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card-interactive:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: var(--shadow-glass-glow), var(--shadow-glass-depth);
+    backdrop-filter: brightness(1.2) var(--glass-blur);
+    /* Item 20 Lite */
+}
+
+/* Item 18: Mix Blend Mode */
+/* Item 38: Masonry */
+.masonry-grid {
+    column-count: 1;
+    column-gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+    .masonry-grid {
+        column-count: 2;
+    }
+}
+
+@media (min-width: 1200px) {
+    .masonry-grid {
+        column-count: 3;
+    }
+}
+
+.masonry-item {
+    break-inside: avoid;
+    margin-bottom: var(--space-6);
+}
+
+/* Item 34: Sticky Filter */
+.sticky-filter {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+    z-index: 40;
+    padding-block: var(--space-2);
+    /* backdrop-filter handles the blur behind it */
+}
+
+/* Item 36: Page Transition */
+.page-transition {
+    animation: fadeIn3D 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Item 37: Skeleton Loading */
+.skeleton {
+    background: linear-gradient(90deg,
+            var(--bg-card),
+            rgba(255, 255, 255, 0.05),
+            var(--bg-card));
+    background-size: 200% 100%;
+    animation: gradient-text 2s infinite linear;
+    /* Reusing gradient animation */
+    border-radius: 4px;
 }

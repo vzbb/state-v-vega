@@ -1,4 +1,4 @@
-import { TimelineEvent } from '../types/schema';
+import type { TimelineEvent } from '../types/schema';
 
 export const timelineEvents: TimelineEvent[] = [
   {

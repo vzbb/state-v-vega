@@ -1,59 +1,87 @@
 :root {
-  /* Colors - Slate Palette (Tailwind-ish values) */
-  --color-slate-50: #f8fafc;
-  --color-slate-100: #f1f5f9;
-  --color-slate-200: #e2e8f0;
-  --color-slate-300: #cbd5e1;
-  --color-slate-400: #94a3b8;
-  --color-slate-500: #64748b;
-  --color-slate-600: #475569;
-  --color-slate-700: #334155;
-  --color-slate-800: #1e293b;
-  --color-slate-900: #0f172a;
-  --color-slate-950: #020617;
+  /* -- NEOCYBERPUNK PALETTE -- */
 
-  /* Semantic Colors */
-  --bg-app: var(--color-slate-950);
-  --bg-card: var(--color-slate-900);
-  --bg-card-hover: var(--color-slate-800);
-  
-  --text-primary: var(--color-slate-50);
-  --text-secondary: var(--color-slate-400);
-  --text-muted: var(--color-slate-600);
+  /* Core Backgrounds - Deep Void */
+  --bg-app: #030305;
+  --bg-panel: rgba(10, 10, 12, 0.6);
+  --bg-card: rgba(18, 18, 24, 0.4);
+  --bg-card-hover: rgba(18, 18, 24, 0.7);
 
-  --border-subtle: var(--color-slate-800);
-  --border-prominent: var(--color-slate-700);
+  /* Glassmorphism */
+  --glass-blur: blur(24px);
+  /* Item 13: Frostier */
+  --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+  --glass-border-inner: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  /* Item 12 */
+  --glass-highlight: rgba(255, 255, 255, 0.03);
+  --bg-noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  /* Item 11 */
 
-  /* Brand / Accent Colors */
-  /* A serious, urgent red for injustice/alert */
-  --color-accent-red: #ef4444; 
-  --color-accent-red-hover: #dc2626;
+  --shadow-glass-depth: 0 4px 30px rgba(0, 0, 0, 0.5);
+  /* Item 14 */
+  --shadow-glass-glow: 0 0 20px rgba(0, 243, 255, 0.05);
+  /* Item 14 */
 
-  /* A professional blue for interactive elements */
-  --color-brand-blue: #3b82f6;
-  --color-brand-blue-hover: #2563eb;
-  
+  --bg-glass-heavy: rgba(5, 5, 8, 0.85);
+  /* Item 16 */
+  --radius-lg: 16px;
+  /* Item 19 */
+
+  /* Neon Accents */
+  --color-neon-cyan: #00f3ff;
+  --color-neon-cyan-50: rgba(0, 243, 255, 0.5);
+  --color-neon-cyan-20: rgba(0, 243, 255, 0.2);
+
+  --color-neon-magenta: #ff00ff;
+  --color-neon-magenta-50: rgba(255, 0, 255, 0.5);
+  --color-neon-magenta-20: rgba(255, 0, 255, 0.2);
+
+  --color-brand-blue: #2d8cf0;
+  /* Keeping for brand continuity but making electric */
+
+  /* Text - High Contrast */
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.85);
+  /* Item 7: Dimmer white */
+  --text-tertiary: #64748b;
+  --text-neon: var(--color-neon-cyan);
+
   /* Typography */
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Merriweather', 'Georgia', serif; /* For narrative text */
+  --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --line-height-body: 1.6;
+  /* Item 6: Increased line height */
+  --tracking-wide: 0.2em;
+  /* Item 2: Wide letter spacing */
 
-  /* Spacing */
+  /* Spacing (Unchanged) */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
+  --space-5: 1.25rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
   --space-12: 3rem;
   --space-16: 4rem;
 
   /* Layout */
-  --max-width-content: 1200px;
-  --max-width-text: 70ch;
-  --header-height: 64px;
+  --container-width: 1200px;
+  --header-height: 80px;
 
-  /* Animation */
-  --transition-fast: 150ms ease;
-  --transition-normal: 300ms ease;
+  /* Transitions */
+  --transition-fast: 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-smooth: 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-slow: 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+body {
+  background-color: var(--bg-app);
+  background-image:
+    radial-gradient(circle at 15% 50%, rgba(76, 29, 149, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(0, 243, 255, 0.08) 0%, transparent 50%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }

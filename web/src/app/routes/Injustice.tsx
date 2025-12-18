@@ -40,19 +40,30 @@ function InjusticeCard({ icon, title, claim, relevance }: { icon: React.ReactNod
         <div style={{
             backgroundColor: "var(--bg-card)",
             padding: "var(--space-6)",
-            borderRadius: "8px",
-            border: "1px solid var(--border-subtle)"
-        }}>
-            <div style={{ marginBottom: "var(--space-4)" }}>{icon}</div>
-            <h3 style={{ fontSize: "1.25rem", marginBottom: "var(--space-2)" }}>{title}</h3>
-            <p style={{ marginBottom: "var(--space-4)" }}>{claim}</p>
+            borderRadius: "12px",
+            border: "var(--glass-border)",
+            backdropFilter: "var(--glass-blur)",
+            transition: "all var(--transition-fast)"
+        }} className="hover:border-neon-magenta group hover:shadow-[0_0_15px_rgba(255,0,255,0.15)] expand-card">
+            <div style={{ marginBottom: "var(--space-4)", display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
+                <div style={{ padding: "8px", background: "rgba(255,255,255,0.05)", borderRadius: "8px" }}>
+                    {icon}
+                </div>
+                <h3 style={{ fontSize: "1.25rem", fontFamily: "var(--font-mono)", fontWeight: 600 }}>{title}</h3>
+            </div>
+            <p style={{ marginBottom: "var(--space-4)", color: "var(--text-secondary)", lineHeight: "1.6" }}>{claim}</p>
             <div style={{
-                borderTop: "1px solid var(--border-subtle)",
+                borderTop: "1px solid var(--glass-border)",
                 paddingTop: "var(--space-4)",
-                fontSize: "0.875rem",
-                color: "var(--text-secondary)"
+                fontSize: "0.75rem",
+                color: "var(--text-tertiary)",
+                display: "flex",
+                justifyContent: "space-between"
             }}>
-                <strong>Legal Relevance:</strong> {relevance}
+                <span style={{ textTransform: "uppercase", letterSpacing: "0.05em", fontWeight: 700, color: "var(--text-secondary)" }}>
+                    Legal Fault
+                </span>
+                <span style={{ color: "var(--color-neon-magenta)" }}>{relevance}</span>
             </div>
         </div>
     );

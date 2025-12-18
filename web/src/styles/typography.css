@@ -1,57 +1,76 @@
-body {
-    font-family: var(--font-sans);
-    background-color: var(--bg-app);
-    color: var(--text-primary);
-}
+/* Typography System */
 
+/* Global Headers */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-    font-weight: 700;
     color: var(--text-primary);
+    font-family: var(--font-sans);
     line-height: 1.2;
+    margin-bottom: var(--space-4);
+    text-shadow: 0 0 20px rgba(0, 243, 255, 0.15);
+    /* Item 1: Neon Glow Bloom */
 }
 
 h1 {
-    font-size: 2.5rem;
-    margin-bottom: var(--space-6);
-    letter-spacing: -0.02em;
+    font-size: 4rem;
+    font-weight: 800;
 }
 
 h2 {
-    font-size: 2rem;
-    margin-bottom: var(--space-4);
-    letter-spacing: -0.01em;
+    font-size: 2.5rem;
+    font-weight: 700;
 }
 
 h3 {
-    font-size: 1.5rem;
-    margin-bottom: var(--space-3);
+    font-size: 1.75rem;
+    font-weight: 600;
 }
 
+/* Body Text */
 p {
-    margin-bottom: var(--space-4);
     color: var(--text-secondary);
+    /* Item 7 */
+    line-height: var(--line-height-body);
+    /* Item 6 */
+    margin-bottom: var(--space-4);
+    max-width: 65ch;
+    /* Item 39 */
 }
 
-a {
-    color: var(--color-brand-blue);
-    text-decoration: none;
-    transition: color var(--transition-fast);
+/* Blockquotes */
+blockquote {
+    border-left: 4px solid var(--color-neon-magenta);
+    /* Item 10 */
+    padding-left: var(--space-4);
+    font-style: italic;
+    color: var(--text-tertiary);
+    margin-block: var(--space-6);
+    background: linear-gradient(90deg, rgba(255, 0, 255, 0.05) 0%, transparent 100%);
 }
 
-a:hover {
-    text-decoration: underline;
-    color: var(--color-brand-blue-hover);
+/* Helpers */
+.text-overline {
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    /* Item 2 */
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-tertiary);
 }
 
-/* Narrative Text - Story Mode specific */
-.narrative-text {
-    font-family: var(--font-serif);
-    font-size: 1.125rem;
-    line-height: 1.7;
-    color: var(--color-slate-200);
+.text-data {
+    font-family: var(--font-mono);
+    /* Item 3 */
+    color: var(--color-neon-cyan);
+}
+
+.text-gradient {
+    background: linear-gradient(90deg, #ffffff, var(--color-neon-cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
